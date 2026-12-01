@@ -1,0 +1,350 @@
+{
+  "method": {
+    "workload": "n in-memory no-op tasks, one worker, same n and delay on both engines",
+    "n": 2000,
+    "delayed_n": 50,
+    "delay_ms": 100,
+    "repeats": 5,
+    "aggregation": "median of 5 runs; CPU and RSS self-reported by each process",
+    "engines": {
+      "rust": "rustpulse-queue modular crate, release build",
+      "python": "Huey 3.5.4, MemoryStorage, thread consumer"
+    },
+    "python_harness_note": "Huey's OS signal registration is skipped in the harness thread; worker loop unchanged."
+  },
+  "rust": {
+    "enqueue_ms": 107.3091,
+    "enqueue_us_per_task": 53.65455,
+    "wall_ms": 221.8723,
+    "throughput_tasks_per_sec": 9014.194200898444,
+    "latency_ms": {
+      "avg": 2.488766490256409,
+      "p50": 1.975808,
+      "p95": 5.71776,
+      "p99": 6.0544
+    },
+    "schedule_error_ms": {
+      "avg": 7.126927359999999,
+      "p95": 7.336448
+    },
+    "cold_start_ms": 0.5328,
+    "rss_avg_bytes": 5894144.0,
+    "rss_peak_bytes": 6832128.0,
+    "cpu_ms": 140.625,
+    "cpu_pct": 59.12078715574023,
+    "cpu_us_per_task": 70.3125,
+    "records": 2000
+  },
+  "python": {
+    "enqueue_ms": 280.2761001512408,
+    "enqueue_us_per_task": 140.1380500756204,
+    "wall_ms": 1022.9273000732064,
+    "throughput_tasks_per_sec": 1955.1731583044746,
+    "latency_ms": {
+      "avg": 59.069115179487184,
+      "p50": 43.998,
+      "p95": 104.7167,
+      "p99": 107.6166
+    },
+    "schedule_error_ms": {
+      "avg": 650.094288,
+      "p95": 657.7997
+    },
+    "cold_start_ms": 55.6296999566257,
+    "rss_avg_bytes": 26259680.780487806,
+    "rss_peak_bytes": 26361856,
+    "cpu_ms": 312.5,
+    "cpu_pct": 18.073363629051514,
+    "cpu_us_per_task": 156.25,
+    "records": 2000
+  },
+  "rust_raw_runs": [
+    {
+      "cold_start_ms": 0.253,
+      "cpu_ms": 46.875,
+      "delayed_n": 50,
+      "engine": "rust",
+      "enqueue_ms": 33.489900000000006,
+      "enqueue_us_per_task": 16.744950000000003,
+      "latency_ms": {
+        "avg": 0.147503392820513,
+        "p50": 0.135168,
+        "p95": 0.274944,
+        "p99": 0.332032
+      },
+      "n": 2000,
+      "records": 2000,
+      "rss_avg_bytes": 6164480.0,
+      "rss_peak_bytes": 6832128.0,
+      "schedule_error_ms": {
+        "avg": 8.696350719999996,
+        "p95": 8.88192
+      },
+      "throughput_tasks_per_sec": 13135.18469383198,
+      "wall_ms": 152.2628,
+      "cpu_pct": 29.165430064142083,
+      "cpu_us_per_task": 23.4375,
+      "process_wall_ms": 160.721099935472
+    },
+    {
+      "cold_start_ms": 0.5328,
+      "cpu_ms": 62.5,
+      "delayed_n": 50,
+      "engine": "rust",
+      "enqueue_ms": 40.3409,
+      "enqueue_us_per_task": 20.170449999999995,
+      "latency_ms": {
+        "avg": 2.488766490256409,
+        "p50": 1.975808,
+        "p95": 6.871808,
+        "p99": 8.364032
+      },
+      "n": 2000,
+      "records": 2000,
+      "rss_avg_bytes": 5894144.0,
+      "rss_peak_bytes": 6799360.0,
+      "schedule_error_ms": {
+        "avg": 8.12998144,
+        "p95": 8.28928
+      },
+      "throughput_tasks_per_sec": 13098.906568774171,
+      "wall_ms": 152.6845,
+      "cpu_pct": 36.582075254573766,
+      "cpu_us_per_task": 31.25,
+      "process_wall_ms": 170.84869998507202
+    },
+    {
+      "cold_start_ms": 0.7569,
+      "cpu_ms": 250.0,
+      "delayed_n": 50,
+      "engine": "rust",
+      "enqueue_ms": 187.3588,
+      "enqueue_us_per_task": 93.6794,
+      "latency_ms": {
+        "avg": 4.059527745641032,
+        "p50": 4.741888,
+        "p95": 5.71776,
+        "p99": 6.0544
+      },
+      "n": 2000,
+      "records": 2000,
+      "rss_avg_bytes": 6190421.0,
+      "rss_peak_bytes": 6868992.0,
+      "schedule_error_ms": {
+        "avg": 2.146048,
+        "p95": 2.292736
+      },
+      "throughput_tasks_per_sec": 6883.740845054909,
+      "wall_ms": 290.53970000000004,
+      "cpu_pct": 80.41770888530118,
+      "cpu_us_per_task": 125.0,
+      "process_wall_ms": 310.8767999801785
+    },
+    {
+      "cold_start_ms": 0.4392,
+      "cpu_ms": 140.625,
+      "delayed_n": 50,
+      "engine": "rust",
+      "enqueue_ms": 107.3091,
+      "enqueue_us_per_task": 53.65455,
+      "latency_ms": {
+        "avg": 1.5124448492307694,
+        "p50": 0.59648,
+        "p95": 3.334912,
+        "p99": 3.6352
+      },
+      "n": 2000,
+      "records": 2000,
+      "rss_avg_bytes": 5890048.0,
+      "rss_peak_bytes": 6795264.0,
+      "schedule_error_ms": {
+        "avg": 7.126927359999999,
+        "p95": 7.336448
+      },
+      "throughput_tasks_per_sec": 9014.194200898444,
+      "wall_ms": 221.8723,
+      "cpu_pct": 59.12078715574023,
+      "cpu_us_per_task": 70.3125,
+      "process_wall_ms": 237.8605001140386
+    },
+    {
+      "cold_start_ms": 0.6177,
+      "cpu_ms": 203.125,
+      "delayed_n": 50,
+      "engine": "rust",
+      "enqueue_ms": 165.702,
+      "enqueue_us_per_task": 82.851,
+      "latency_ms": {
+        "avg": 5.742368295384615,
+        "p50": 7.257088,
+        "p95": 8.739072,
+        "p99": 9.18528
+      },
+      "n": 2000,
+      "records": 2000,
+      "rss_avg_bytes": 5868202.0,
+      "rss_peak_bytes": 6991872.0,
+      "schedule_error_ms": {
+        "avg": 7.087641600000001,
+        "p95": 7.202816
+      },
+      "throughput_tasks_per_sec": 7205.807592687402,
+      "wall_ms": 277.5539,
+      "cpu_pct": 66.9185163906339,
+      "cpu_us_per_task": 101.5625,
+      "process_wall_ms": 303.5407999996096
+    }
+  ],
+  "python_raw_runs": [
+    {
+      "engine": "python-huey",
+      "n": 2000,
+      "delayed_n": 50,
+      "enqueue_ms": 285.2243999950588,
+      "enqueue_us_per_task": 142.6121999975294,
+      "wall_ms": 1022.9273000732064,
+      "throughput_tasks_per_sec": 1955.1731583044746,
+      "latency_ms": {
+        "avg": 73.38939025641025,
+        "p50": 79.1219,
+        "p95": 104.7167,
+        "p99": 107.6166
+      },
+      "schedule_error_ms": {
+        "avg": 650.094288,
+        "p95": 657.7997
+      },
+      "cold_start_ms": 61.13339983858168,
+      "cpu_ms": 406.25,
+      "rss_avg_bytes": 26259680.780487806,
+      "rss_peak_bytes": 26304512,
+      "records": 2000,
+      "cpu_pct": 23.083300514003184,
+      "cpu_us_per_task": 203.125,
+      "process_wall_ms": 1759.9303000606596
+    },
+    {
+      "engine": "python-huey",
+      "n": 2000,
+      "delayed_n": 50,
+      "enqueue_ms": 32.897100085392594,
+      "enqueue_us_per_task": 16.448550042696297,
+      "wall_ms": 1040.2510000858456,
+      "throughput_tasks_per_sec": 1922.612907687618,
+      "latency_ms": {
+        "avg": 44.85940743589744,
+        "p50": 43.998,
+        "p95": 57.3371,
+        "p99": 59.2124
+      },
+      "schedule_error_ms": {
+        "avg": 904.647928,
+        "p95": 907.124
+      },
+      "cold_start_ms": 0.0,
+      "cpu_ms": 156.25,
+      "rss_avg_bytes": 26375874.704225354,
+      "rss_peak_bytes": 26411008,
+      "records": 2000,
+      "cpu_pct": 11.321583474879956,
+      "cpu_us_per_task": 78.125,
+      "process_wall_ms": 1380.1072998903692
+    },
+    {
+      "engine": "python-huey",
+      "n": 2000,
+      "delayed_n": 50,
+      "enqueue_ms": 430.7140000164509,
+      "enqueue_us_per_task": 215.35700000822544,
+      "wall_ms": 1015.1725998148322,
+      "throughput_tasks_per_sec": 1970.1083346465425,
+      "latency_ms": {
+        "avg": 146.76123917948718,
+        "p50": 132.5715,
+        "p95": 273.1294,
+        "p99": 281.549
+      },
+      "schedule_error_ms": {
+        "avg": 495.502782,
+        "p95": 504.3974
+      },
+      "cold_start_ms": 55.6296999566257,
+      "cpu_ms": 546.875,
+      "rss_avg_bytes": 26283272.629213482,
+      "rss_peak_bytes": 26361856,
+      "records": 2000,
+      "cpu_pct": 30.810162914966575,
+      "cpu_us_per_task": 273.4375,
+      "process_wall_ms": 1774.98250012286
+    },
+    {
+      "engine": "python-huey",
+      "n": 2000,
+      "delayed_n": 50,
+      "enqueue_ms": 280.2761001512408,
+      "enqueue_us_per_task": 140.1380500756204,
+      "wall_ms": 1014.6663000341505,
+      "throughput_tasks_per_sec": 1971.0913823911233,
+      "latency_ms": {
+        "avg": 59.069115179487184,
+        "p50": 40.7977,
+        "p95": 128.5255,
+        "p99": 130.3856
+      },
+      "schedule_error_ms": {
+        "avg": 636.052434,
+        "p95": 637.409
+      },
+      "cold_start_ms": 61.66559993289411,
+      "cpu_ms": 312.5,
+      "rss_avg_bytes": 26030931.643564355,
+      "rss_peak_bytes": 26120192,
+      "records": 2000,
+      "cpu_pct": 17.73923976058678,
+      "cpu_us_per_task": 156.25,
+      "process_wall_ms": 1761.6312999743968
+    },
+    {
+      "engine": "python-huey",
+      "n": 2000,
+      "delayed_n": 50,
+      "enqueue_ms": 43.9364998601377,
+      "enqueue_us_per_task": 21.96824993006885,
+      "wall_ms": 1038.1972999311984,
+      "throughput_tasks_per_sec": 1926.4161061992172,
+      "latency_ms": {
+        "avg": 35.790954717948715,
+        "p50": 36.2454,
+        "p95": 38.1601,
+        "p99": 38.2842
+      },
+      "schedule_error_ms": {
+        "avg": 892.465348,
+        "p95": 893.8866
+      },
+      "cold_start_ms": 43.24189992621541,
+      "cpu_ms": 234.375,
+      "rss_avg_bytes": 26146070.414746545,
+      "rss_peak_bytes": 26468352,
+      "records": 2000,
+      "cpu_pct": 18.073363629051514,
+      "cpu_us_per_task": 117.1875,
+      "process_wall_ms": 1296.7978999949992
+    }
+  ],
+  "sizes_bytes": {
+    "rust_binary": 743424,
+    "python_venv": 14838673
+  },
+  "loc": {
+    "rust_src": 1083,
+    "rust_monolith": 974,
+    "python_bench_harness": 149,
+    "huey_core": 4529
+  },
+  "build_and_test_ms": {
+    "rust_cargo_test": 564.68589999713,
+    "python_syntax_check": 91.64709993638098,
+    "note": "Python baseline has no test suite; py_compile is only a syntax check."
+  }
+}

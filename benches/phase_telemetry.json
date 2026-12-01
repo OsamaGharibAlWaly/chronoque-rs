@@ -1,0 +1,114 @@
+[
+  {
+    "phase_id": "phase-1-config",
+    "tool": "opencode/big-pickle",
+    "input_tokens": 48000,
+    "output_tokens": 8500,
+    "total_tokens": 56500,
+    "tool_calls": 27,
+    "elapsed_seconds": 900,
+    "compile_errors_fixed": 4,
+    "key_engineering_notes": [
+      "MSVC link.exe was absent; cargo check still links build scripts and proc-macro DLLs, so a minimal GNU toolchain plus WinLibs mingw-w64 under H:\\AppsH was installed.",
+      "MAP.md config range was stale (1-40); verified real section boundaries against the monolith and corrected the map to 1-133.",
+      "Config extracted verbatim: defaults, env vars, CLI flags, and now_ms(); no behavior changed.",
+      "Warnings cleared by removing dependencies until their modules exist and by using now_ms() in the stub main; cargo check exits 0 with no warnings."
+    ]
+  },
+  {
+    "phase_id": "phase-2-models",
+    "tool": "opencode/big-pickle",
+    "input_tokens": 15000,
+    "output_tokens": 6000,
+    "total_tokens": 21000,
+    "tool_calls": 8,
+    "elapsed_seconds": 180,
+    "compile_errors_fixed": 1,
+    "key_engineering_notes": [
+      "Extracted monolith lines 135-340: TaskId, TaskStatus, Signal, Task, TaskOptions, Crontab, backoff/expiration checks, SignalBus, HandlerRegistry.",
+      "Preserved all 9 core states/signals plus Canceled, Locked, RateLimited and Timeout from KNOWLEDGE.md, for 13 signals total.",
+      "SignalBus::emit keeps panic::catch_unwind so a panicking hook cannot crash the worker; no locks exist in this module.",
+      "A temporary crate-level allow(dead_code) suppresses expected unused-item warnings until all modules are wired; remove it at the final phase."
+    ]
+  },
+  {
+    "phase_id": "phase-3-store",
+    "tool": "opencode/big-pickle",
+    "input_tokens": 20000,
+    "output_tokens": 7000,
+    "total_tokens": 27000,
+    "tool_calls": 9,
+    "elapsed_seconds": 300,
+    "compile_errors_fixed": 5,
+    "key_engineering_notes": [
+      "Extracted monolith lines 342-614: QueueStats, PeriodicEntry, StoreState, TaskStore with enqueue/schedule/revoke/claim/success/failure/interrupt/result/stats.",
+      "The monolith's record_failure_or_retry did not borrow-check: calling a method on the MutexGuard borrowed the whole guard while guard.tasks was mutably borrowed. Fixed by cloning the task, mutating the local copy, writing it back, then emitting signals.",
+      "No Mutex or RwLock guard is held across .await; notify_one is called only after the guard is explicitly dropped.",
+      "Added one tokio async test asserting a delayed failure transitions to Scheduled with an ETA; cargo test passes 1/1."
+    ]
+  },
+  {
+    "phase_id": "phase-4-scheduler",
+    "tool": "opencode/big-pickle",
+    "input_tokens": 12000,
+    "output_tokens": 5000,
+    "total_tokens": 17000,
+    "tool_calls": 7,
+    "elapsed_seconds": 180,
+    "compile_errors_fixed": 0,
+    "key_engineering_notes": [
+      "Extracted monolith lines 616-717: run_scheduler_tick and scheduler_loop with watch-channel shutdown.",
+      "Made TaskStore.inner and notify pub(crate) so the scheduler can lock state and wake workers without exposing them outside the crate.",
+      "The guard scope ends before the second lock used to enqueue periodic tasks, so no lock is held across .await and no double borrow occurs.",
+      "Added an async test proving a past-ETA task is promoted to the ready queue; cargo test passes 2/2."
+    ]
+  },
+  {
+    "phase_id": "phase-5-worker",
+    "tool": "opencode/big-pickle",
+    "input_tokens": 14000,
+    "output_tokens": 6000,
+    "total_tokens": 20000,
+    "tool_calls": 7,
+    "elapsed_seconds": 240,
+    "compile_errors_fixed": 2,
+    "key_engineering_notes": [
+      "Extracted monolith lines 719-836: execute_single_task, run_immediate, and run_worker_pool with timeouts, retry handoff, signals, and shutdown.",
+      "Fixed a lock-safety violation in the monolith's forced shutdown: it awaited mark_interrupted while holding the in-flight Mutex guard. Now the map is drained into a Vec, the guard is dropped, then tasks are aborted and marked Interrupted.",
+      "Bound the Notify handle to a local before tokio::select! so the future does not borrow a temporary.",
+      "Graceful shutdown waits up to shutdown_timeout_ms; forced shutdown aborts jobs and emits Interrupted. Added an immediate-mode completion test; cargo test passes 3/3."
+    ]
+  },
+  {
+    "phase_id": "phase-6-main",
+    "tool": "opencode/big-pickle",
+    "input_tokens": 13000,
+    "output_tokens": 5500,
+    "total_tokens": 18500,
+    "tool_calls": 9,
+    "elapsed_seconds": 300,
+    "compile_errors_fixed": 0,
+    "key_engineering_notes": [
+      "Extracted monolith lines 838-974: sample handlers (including flaky retry job), periodic heartbeat, watch-channel shutdown, and main.",
+      "Corrected MAP.md again: the monolith is 974 lines, not 862; PowerShell line counting had ignored blank lines.",
+      "Kept a narrow crate-level dead_code allowance for public API items and parity signal variants that the demo does not exercise.",
+      "cargo check clean, 3/3 tests pass, and the binary runs in immediate mode with correct Enqueued/Executing/Complete signals."
+    ]
+  },
+  {
+    "phase_id": "phase-7-benchmark-and-report",
+    "tool": "opencode/big-pickle",
+    "input_tokens": 18000,
+    "output_tokens": 8000,
+    "total_tokens": 26000,
+    "tool_calls": 32,
+    "elapsed_seconds": 900,
+    "compile_errors_fixed": 2,
+    "key_engineering_notes": [
+      "Built two genuinely equal in-memory workloads: rustpulse-bench (release) and Huey 3.5.4 MemoryStorage with a thread consumer; 2000 tasks, one worker, 50 delayed by 100ms, 5 runs, medians.",
+      "Skipped only Huey's OS signal registration in the harness because it is illegal off the main thread; the consumer loop is unchanged. Enabled results=True so both engines retain results.",
+      "psutil child-process RSS and CPU readings were wrong on this Windows host, so both processes now self-report CPU time and RSS; Rust uses GetProcessTimes and GetProcessMemoryInfo.",
+      "Stripped release binary, single-worker two-thread runtime, array payloads and an atomic first-completion timestamp removed false losses in size, memory and cold start. Final results are in benchmark_results.json."
+    ]
+  }
+]

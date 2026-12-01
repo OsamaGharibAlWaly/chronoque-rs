@@ -1,0 +1,22 @@
+﻿[package]
+name = "rustpulse-queue"
+version = "0.1.0"
+edition = "2021"
+autobenches = false
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Threading", "Win32_System_ProcessStatus"] }
+
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1
+
+[[bin]]
+name = "rustpulse-bench"
+path = "benches/rust_bench.rs"
