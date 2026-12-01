@@ -58,6 +58,6 @@ The biggest win wasn't the speed — it was removing a lock that was held across
 
 I also learned the hard way that my first "Rust loses on memory" result was a measurement bug. psutil lies about child processes on Windows. Self-reporting fixed it.
 
-Full code + report + charts: https://github.com/OsamaGharibElwaly/chronoque-rs
+Full code + report + charts: https://github.com/OsamaGharibAlwaly/chronoque-rs
 
 #rust #programming #softwareengineering #performance
