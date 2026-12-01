@@ -36,7 +36,7 @@ The honest part: my first memory and CPU "losses" were measurement artefacts. ps
 
 Architecture: 974-line monolith → 6 modules (config, models, store, scheduler, worker, main), 1,083 LOC, 13 signal variants, 9 task states, 3 tests where the Python baseline had none.
 
-Full report, visuals and raw data: https://github.com/OsamaGharibElwaly/chronoque-rs
+Full report, visuals and raw data: https://github.com/OsamaGharibAlwaly/chronoque-rs
 
 #rustlang #systemsprogramming #performance #migration #taskqueue #tokio #engineering
 
