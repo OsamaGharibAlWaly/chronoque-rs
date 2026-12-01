@@ -181,8 +181,8 @@ def latency_throughput():
 
 
 DOCS.mkdir(exist_ok=True)
-for name, fn in [("architecture_before_after.svg", architecture),
-                 ("token_burn.svg", token_burn),
-                 ("latency_throughput.svg", latency_throughput)]:
+for name, fn in [("architecture_monolith_to_modular.svg", architecture),
+                 ("token_burn_by_phase.svg", token_burn),
+                 ("latency_throughput_comparison.svg", latency_throughput)]:
     (DOCS / name).write_text(fn(), encoding="utf-8")
     print("wrote", DOCS / name)

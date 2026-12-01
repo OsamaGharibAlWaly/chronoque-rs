@@ -45,14 +45,14 @@ Notes: CPU utilization is higher in Rust only because the run finishes 4.61× so
 - Migrated a production task queue from Python (Huey, 4,529 LOC) to a modular Rust crate (6 modules, 1,083 LOC): **4.61× throughput** (1,955 → 9,014 tasks/s), **23.7× lower average latency** (59.07 ms → 2.49 ms), **91× more accurate ETA promotion** (650.09 ms → 7.13 ms).
 - Cut steady-state memory **4.46×** (26.26 MB → 5.89 MB) and cold start **104×** (55.63 ms → 0.53 ms), shipping a **0.74 MB stripped binary** in place of a 14.84 MB interpreter environment.
 - Eliminated lock-across-await hazards and panic propagation: guards scoped to synchronous blocks, forced shutdown drains in-flight tasks before aborting, and signal callbacks are panic-isolated.
-- Built a measured benchmark harness (`benchmark_results.json`) and proof pack (`docs/architecture_before_after.svg`, `docs/token_burn.svg`, `docs/latency_throughput.svg`) with self-reported CPU/RSS for fair cross-platform comparison.
+- Built a measured benchmark harness (`benchmark_results.json`) and proof pack (`docs/architecture_monolith_to_modular.svg`, `docs/token_burn_by_phase.svg`, `docs/latency_throughput_comparison.svg`) with self-reported CPU/RSS for fair cross-platform comparison.
 
 ## 5. Recommended Visuals & Charts (blueprint)
 
-- **Architecture Before/After diagram** (`docs/architecture_before_after.svg`): grouped blocks. Left: 974-line monolith with six interleaved sections and red hazard badges. Right: six modules with dependency arrows, signal bus, state machine, green safety badges. Takeaway: where each concern moved and which locks stopped crossing `.await`.
-- **Grouped bar — throughput & latency** (`docs/latency_throughput.svg`): throughput bars (Python 1,955 vs Rust 9,014 tasks/s, 4.61×) and latency bars (avg/p95/p99, 17.8–23.7×). Takeaway: Rust is an order of magnitude faster on the same no-op workload.
+- **Architecture Before/After diagram** (`docs/architecture_monolith_to_modular.svg`): grouped blocks. Left: 974-line monolith with six interleaved sections and red hazard badges. Right: six modules with dependency arrows, signal bus, state machine, green safety badges. Takeaway: where each concern moved and which locks stopped crossing `.await`.
+- **Grouped bar — throughput & latency** (`docs/latency_throughput_comparison.svg`): throughput bars (Python 1,955 vs Rust 9,014 tasks/s, 4.61×) and latency bars (avg/p95/p99, 17.8–23.7×). Takeaway: Rust is an order of magnitude faster on the same no-op workload.
 - **Memory over time line graph** (suggested, from `rss_peak_bytes` series): flat ~5.9 MB Rust vs ~26 MB Python across the run. Takeaway: constant, predictable footprint; no GC spikes.
-- **Token burn bar chart** (`docs/token_burn.svg`): 186,000 tokens across 7 phases (config 56.5k, store 27k, worker 20k, bench 26k, …). Takeaway: most effort went to extraction discipline, not code volume.
+- **Token burn bar chart** (`docs/token_burn_by_phase.svg`): 186,000 tokens across 7 phases (config 56.5k, store 27k, worker 20k, bench 26k, …). Takeaway: most effort went to extraction discipline, not code volume.
 - **Tail latency distribution curve** (suggested): CDF of per-task latency; Rust's tail ends at ~6 ms, Huey's at ~146 ms. Takeaway: predictable tail, no long tail from scheduler polling.
 - **Flamegraph** (suggested, future): Rust profile to confirm the Mutex hot path is not dominant at 9,014 tasks/s.
 

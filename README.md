@@ -39,18 +39,18 @@ CPU utilization reads higher in Rust (59.12% vs 18.07%) only because the run fin
 
 ## Architecture (Before / After)
 
-![Architecture before and after](docs/architecture_before_after.svg)
+![Architecture before and after](docs/architecture_monolith_to_modular.svg)
 
 **Before**: one 974-line file, six interleaved sections, hazards called out in red.
 **After**: six modules with explicit contracts, a panic-isolated signal bus, the task state machine, and lock discipline noted in green.
 
 ## Latency & throughput
 
-![Latency and throughput](docs/latency_throughput.svg)
+![Latency and throughput](docs/latency_throughput_comparison.svg)
 
 ## Token burn across the migration
 
-![Token burn by phase](docs/token_burn.svg)
+![Token burn by phase](docs/token_burn_by_phase.svg)
 
 186,000 estimated tokens across 7 phases (config 56.5k, store 27k, worker 20k, benchmark 26k, …). Most of the effort went into extraction discipline, not code volume.
 

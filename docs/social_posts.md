@@ -2,9 +2,9 @@
 
 ## Images to include (in this order)
 
-1. `docs/architecture_before_after.png` (2625×1750) — the headline "what changed" picture.
-2. `docs/latency_throughput.png` (2344×1328) — the "wow" numbers (4.61× throughput, 23.7× lower latency).
-3. `docs/token_burn.png` (2188×1250) — proves disciplined, incremental work (186k tokens, 7 phases).
+1. `docs/architecture_monolith_to_modular.png` (2625×1750) — the headline "what changed" picture.
+2. `docs/latency_throughput_comparison.png` (2344×1328) — the "wow" numbers (4.61× throughput, 23.7× lower latency).
+3. `docs/token_burn_by_phase.png` (2188×1250) — proves disciplined, incremental work (186k tokens, 7 phases).
 4. Optional screenshot: terminal output of `cargo test` (3 tests pass) and `--immediate` run showing `Enqueued → Executing → Complete`.
 5. Optional: the Migration Achievement Report table (screenshot of `docs/migration_achievement_report.md` section 2).
 
